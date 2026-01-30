@@ -232,3 +232,7 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "Aplicación de chat móvil implementada completamente. Incluye envío de texto y audio al webhook n8n, gestión de sesión, estados de mensajes, y reproducción de audio. Lista para testing. El webhook está configurado en: https://n8n.srv991465.hstgr.cloud/webhook/020634b0-50f5-43fe-b52a-9cf6d8edfa81"
+  - agent: "user"
+    message: "El micrófono pide activar el permiso pero genera error"
+  - agent: "main"
+    message: "Investigando error de permisos. Detectados problemas: 1) UUID library no funciona en React Native (crypto.getRandomValues), 2) Incompatibilidad de versiones React, 3) expo-av deprecado. Corrigiendo usando react-native-uuid y expo-crypto"

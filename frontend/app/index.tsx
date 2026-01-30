@@ -234,15 +234,31 @@ export default function ChatScreen() {
             )
           );
 
-          if (webhookResponse.data && Array.isArray(webhookResponse.data)) {
-            const agentResponses = webhookResponse.data.map((item: any) => ({
-              id: uuidv4(),
-              text: item.output || item.message || 'Sin respuesta',
-              type: 'agent' as MessageType,
-              status: 'sent' as MessageStatus,
-              timestamp: Date.now(),
-            }));
-            setMessages((prev) => [...prev, ...agentResponses]);
+          if (webhookResponse.data) {
+            let agentResponses: Message[] = [];
+            
+            // Manejar respuesta como array o como objeto único
+            if (Array.isArray(webhookResponse.data)) {
+              agentResponses = webhookResponse.data.map((item: any) => ({
+                id: uuidv4(),
+                text: item.output || item.message || 'Sin respuesta',
+                type: 'agent' as MessageType,
+                status: 'sent' as MessageStatus,
+                timestamp: Date.now(),
+              }));
+            } else if (webhookResponse.data.output || webhookResponse.data.message) {
+              agentResponses = [{
+                id: uuidv4(),
+                text: webhookResponse.data.output || webhookResponse.data.message || 'Sin respuesta',
+                type: 'agent' as MessageType,
+                status: 'sent' as MessageStatus,
+                timestamp: Date.now(),
+              }];
+            }
+            
+            if (agentResponses.length > 0) {
+              setMessages((prev) => [...prev, ...agentResponses]);
+            }
           }
         } catch (error) {
           console.error('Error sending audio:', error);

@@ -206,7 +206,7 @@ export default function ChatScreen() {
   // Enviar mensaje de audio
   const sendAudioMessage = async (audioUri: string, duration: number) => {
     const newMessage: Message = {
-      id: uuidv4(),
+      id: generateUUID(),
       audioUri,
       audioDuration: duration,
       type: 'user',

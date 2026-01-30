@@ -14,9 +14,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Audio } from 'expo-av';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { v4 as uuidv4 } from 'uuid';
+import * as Crypto from 'expo-crypto';
 import axios from 'axios';
 import { Ionicons } from '@expo/vector-icons';
+
+// Helper function to generate UUID
+const generateUUID = () => {
+  return Crypto.randomUUID();
+};
 
 // Webhook URL
 const WEBHOOK_URL = 'https://n8n.srv991465.hstgr.cloud/webhook/020634b0-50f5-43fe-b52a-9cf6d8edfa81';

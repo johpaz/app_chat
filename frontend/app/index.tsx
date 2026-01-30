@@ -108,15 +108,31 @@ export default function ChatScreen() {
       );
 
       // Procesar respuesta del webhook
-      if (response.data && Array.isArray(response.data)) {
-        const agentResponses = response.data.map((item: any) => ({
-          id: uuidv4(),
-          text: item.output || item.message || 'Sin respuesta',
-          type: 'agent' as MessageType,
-          status: 'sent' as MessageStatus,
-          timestamp: Date.now(),
-        }));
-        setMessages((prev) => [...prev, ...agentResponses]);
+      if (response.data) {
+        let agentResponses: Message[] = [];
+        
+        // Manejar respuesta como array o como objeto único
+        if (Array.isArray(response.data)) {
+          agentResponses = response.data.map((item: any) => ({
+            id: uuidv4(),
+            text: item.output || item.message || 'Sin respuesta',
+            type: 'agent' as MessageType,
+            status: 'sent' as MessageStatus,
+            timestamp: Date.now(),
+          }));
+        } else if (response.data.output || response.data.message) {
+          agentResponses = [{
+            id: uuidv4(),
+            text: response.data.output || response.data.message || 'Sin respuesta',
+            type: 'agent' as MessageType,
+            status: 'sent' as MessageStatus,
+            timestamp: Date.now(),
+          }];
+        }
+        
+        if (agentResponses.length > 0) {
+          setMessages((prev) => [...prev, ...agentResponses]);
+        }
       }
     } catch (error) {
       console.error('Error sending message:', error);

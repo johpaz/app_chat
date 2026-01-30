@@ -60,13 +60,13 @@ export default function ChatScreen() {
     try {
       let storedSessionId = await AsyncStorage.getItem('sessionId');
       if (!storedSessionId) {
-        storedSessionId = uuidv4();
+        storedSessionId = generateUUID();
         await AsyncStorage.setItem('sessionId', storedSessionId);
       }
       setSessionId(storedSessionId);
     } catch (error) {
       console.error('Error initializing session:', error);
-      setSessionId(uuidv4());
+      setSessionId(generateUUID());
     }
   };
 

@@ -245,7 +245,7 @@ export default function ChatScreen() {
             // Manejar respuesta como array o como objeto único
             if (Array.isArray(webhookResponse.data)) {
               agentResponses = webhookResponse.data.map((item: any) => ({
-                id: uuidv4(),
+                id: generateUUID(),
                 text: item.output || item.message || 'Sin respuesta',
                 type: 'agent' as MessageType,
                 status: 'sent' as MessageStatus,
@@ -253,7 +253,7 @@ export default function ChatScreen() {
               }));
             } else if (webhookResponse.data.output || webhookResponse.data.message) {
               agentResponses = [{
-                id: uuidv4(),
+                id: generateUUID(),
                 text: webhookResponse.data.output || webhookResponse.data.message || 'Sin respuesta',
                 type: 'agent' as MessageType,
                 status: 'sent' as MessageStatus,

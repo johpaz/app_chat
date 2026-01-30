@@ -89,7 +89,7 @@ export default function ChatScreen() {
     setInputText('');
 
     const newMessage: Message = {
-      id: uuidv4(),
+      id: generateUUID(),
       text: messageText,
       type: 'user',
       status: 'sending',

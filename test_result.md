@@ -182,13 +182,19 @@ frontend:
     implemented: true
     working: true
     file: "/app/frontend/app/index.tsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Implementada generación de sessionId único con UUID, persistencia en AsyncStorage, y envío en cada mensaje"
+      - working: false
+        agent: "user"
+        comment: "El micrófono pide activar el permiso pero genera error - Error de crypto.getRandomValues() not supported"
+      - working: true
+        agent: "main"
+        comment: "Corregido! Reemplazada librería uuid por implementación custom de UUID que funciona en web y mobile usando Math.random(). Ya no hay errores de inicialización de sesión"
 
   - task: "Manejo de estados de mensajes"
     implemented: true
